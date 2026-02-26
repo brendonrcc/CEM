@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEM - Simulados</title>
+    <link rel="icon" type="image/png" href="https://i.imgur.com/1d0DeWS.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Montserrat', 'sans-serif'],
+            },
+            colors: {
+              'theme-bg': '#050B14',
+              'theme-surface': '#0F172A',
+              'theme-input': '#0B1120',
+              'theme-primary': '#3B82F6',
+              'theme-primary-hover': '#2563EB',
+              'theme-label': '#60A5FA',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #050B14;
+        color: #ffffff;
+        font-family: 'Montserrat', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #1E293B;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #3B82F6;
+      }
+
+      .gpu-accelerated {
+        transform: translateZ(0);
+        will-change: transform, opacity;
+      }
+      
+      @keyframes slide {
+        0% { left: -33%; }
+        100% { left: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex flex-col md:flex-row h-screen w-full bg-theme-bg text-white overflow-hidden font-sans selection:bg-theme-primary selection:text-white">
+      
+      <!-- Main Sidebar / Bottom Nav -->
+      <aside class="w-full h-16 md:w-[90px] md:h-full flex flex-row md:flex-col items-center justify-between md:justify-start px-6 md:px-0 py-0 md:py-8 z-30 bg-theme-bg shrink-0 relative order-last md:order-first border-t md:border-t-0 border-white/5">
+        <div class="cursor-pointer hover:opacity-80 transition-opacity duration-300 md:mb-10" onclick="goHome()">
+          <img src="https://i.imgur.com/1d0DeWS.png" alt="Logo" class="w-8 h-8 md:w-10 md:h-10 object-contain gpu-accelerated" />
+        </div>
+        <nav class="flex flex-row md:flex-col gap-4 w-full items-center justify-center px-1 md:px-2"></nav>
+        <div class="mt-auto mb-4 hidden md:block">
+           <div class="rotate-180 [writing-mode:vertical-lr] text-[10px] font-bold text-gray-700 tracking-[0.3em] uppercase select-none">
+              Centro de Elitização Militar
+           </div>
+        </div>
+      </aside>
+
+      <!-- Right Column -->
+      <div class="flex-1 flex flex-col h-full overflow-hidden relative bg-theme-bg">
+        
+        <!-- Top Header Bar -->
+        <header class="relative z-20 w-full h-16 md:h-20 flex items-center justify-between px-4 sm:px-6 md:px-12 shrink-0 bg-theme-bg">
+          <div class="flex items-center gap-3">
+            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight cursor-pointer" onclick="goHome()">
+              CEM <span class="text-theme-primary">-</span> Simulados
+            </h1>
+          </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 relative flex flex-col h-full overflow-hidden bg-theme-surface rounded-t-[24px] md:rounded-t-none md:rounded-tl-[40px] border-t border-l-0 md:border-l border-white/5">
+          <div class="relative z-10 flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 md:p-12 flex flex-col">
+              
+              <!-- VIEW: HOME -->
+              <div id="view-home" class="hidden max-w-6xl mx-auto w-full">
+                <div class="mb-10 text-center md:text-left flex flex-col md:flex-row items-center gap-6">
+                  <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">Avaliação de Conhecimentos</h2>
+                    <p class="text-gray-400 text-xs md:text-sm uppercase tracking-[0.2em] font-bold mt-1">
+                      Selecione o Tipo de Teste
+                    </p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl">
+                  <!-- Card 1 -->
+                  <div onclick="startTest(1)" class="group relative bg-theme-input border border-white/5 rounded-2xl p-6 hover:border-theme-primary/30 transition-colors duration-300 flex flex-col justify-between cursor-pointer min-h-[180px]">
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                      <div class="w-14 h-14 shrink-0 rounded-xl bg-theme-surface border border-white/10 flex items-center justify-center text-theme-primary shadow-sm">
+                        <i class="fa-solid fa-scroll text-2xl"></i>
+                      </div>
+                      <div class="w-10 h-10 shrink-0 rounded-full bg-theme-surface border border-white/5 flex items-center justify-center text-gray-500 group-hover:bg-theme-primary group-hover:text-white group-hover:border-theme-primary transition-colors duration-300 shadow-sm">
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                      </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                      <h3 class="text-lg font-bold text-white group-hover:text-theme-primary transition-colors duration-300 tracking-wide leading-tight">Código de Conduta Militar</h3>
+                      <p class="text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">10 questões sobre o respectivo do documento</p>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div onclick="startTest(2)" class="group relative bg-theme-input border border-white/5 rounded-2xl p-6 hover:border-theme-primary/30 transition-colors duration-300 flex flex-col justify-between cursor-pointer min-h-[180px]">
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                      <div class="w-14 h-14 shrink-0 rounded-xl bg-theme-surface border border-white/10 flex items-center justify-center text-theme-primary shadow-sm">
+                        <i class="fa-solid fa-gavel text-2xl"></i>
+                      </div>
+                      <div class="w-10 h-10 shrink-0 rounded-full bg-theme-surface border border-white/5 flex items-center justify-center text-gray-500 group-hover:bg-theme-primary group-hover:text-white group-hover:border-theme-primary transition-colors duration-300 shadow-sm">
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                      </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                      <h3 class="text-lg font-bold text-white group-hover:text-theme-primary transition-colors duration-300 tracking-wide leading-tight">Código Penal Militar</h3>
+                      <p class="text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">10 questões sobre o respectivo do documento</p>
+                    </div>
+                  </div>
+
+                  <!-- Card 3 -->
+                  <div onclick="startTest(3)" class="group relative bg-theme-input border border-white/5 rounded-2xl p-6 hover:border-theme-primary/30 transition-colors duration-300 flex flex-col justify-between cursor-pointer min-h-[180px]">
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                      <div class="w-14 h-14 shrink-0 rounded-xl bg-theme-surface border border-white/10 flex items-center justify-center text-theme-primary shadow-sm">
+                        <i class="fa-solid fa-sitemap text-2xl"></i>
+                      </div>
+                      <div class="w-10 h-10 shrink-0 rounded-full bg-theme-surface border border-white/5 flex items-center justify-center text-gray-500 group-hover:bg-theme-primary group-hover:text-white group-hover:border-theme-primary transition-colors duration-300 shadow-sm">
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                      </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                      <h3 class="text-lg font-bold text-white group-hover:text-theme-primary transition-colors duration-300 tracking-wide leading-tight">Código de Comando do Batalhão</h3>
+                      <p class="text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">10 questões sobre o respectivo do documento</p>
+                    </div>
+                  </div>
+
+                  <!-- Card 4 -->
+                  <div onclick="startTest(4)" class="group relative bg-theme-input border border-white/5 rounded-2xl p-6 hover:border-theme-primary/30 transition-colors duration-300 flex flex-col justify-between cursor-pointer min-h-[180px]">
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                      <div class="w-14 h-14 shrink-0 rounded-xl bg-theme-surface border border-white/10 flex items-center justify-center text-theme-primary shadow-sm">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                      </div>
+                      <div class="w-10 h-10 shrink-0 rounded-full bg-theme-surface border border-white/5 flex items-center justify-center text-gray-500 group-hover:bg-theme-primary group-hover:text-white group-hover:border-theme-primary transition-colors duration-300 shadow-sm">
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                      </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                      <h3 class="text-lg font-bold text-white group-hover:text-theme-primary transition-colors duration-300 tracking-wide leading-tight">Plano de Controle Emergencial</h3>
+                      <p class="text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">10 questões sobre o respectivo do documento</p>
+                    </div>
+                  </div>
+
+                  <!-- Card 5 -->
+                  <div onclick="startTest(5)" class="group relative bg-theme-input border border-white/5 rounded-2xl p-6 hover:border-theme-primary/30 transition-colors duration-300 flex flex-col justify-between cursor-pointer min-h-[180px]">
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                      <div class="w-14 h-14 shrink-0 rounded-xl bg-theme-surface border border-white/10 flex items-center justify-center text-theme-primary shadow-sm">
+                        <i class="fa-solid fa-star text-2xl"></i>
+                      </div>
+                      <div class="w-10 h-10 shrink-0 rounded-full bg-theme-surface border border-white/5 flex items-center justify-center text-gray-500 group-hover:bg-theme-primary group-hover:text-white group-hover:border-theme-primary transition-colors duration-300 shadow-sm">
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                      </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                      <h3 class="text-lg font-bold text-white group-hover:text-theme-primary transition-colors duration-300 tracking-wide leading-tight">Teste Geral</h3>
+                      <p class="text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">Teste completo com 10 questões estrategicamente distribuídas<br>
+3 de CCM • 3 de CPM • 2 de CCB • 2 de PCE</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-16 pb-4 text-center">
+                  <p class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">
+                    Desenvolvido por <span class="text-theme-primary">.Brendon</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- VIEW: LOADING -->
+              <div id="view-loading" class="flex flex-col items-center justify-center h-full w-full relative px-4">
+                <div class="relative z-10 flex flex-col items-center w-full max-w-xs">
+                  <!-- Hexagon/Shield pulsing -->
+                  <div class="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center mb-8">
+                    <div class="absolute inset-0 border-2 border-theme-primary/30 rounded-xl rotate-45 animate-pulse"></div>
+                    <div class="absolute inset-2 border-2 border-theme-primary/60 rounded-xl rotate-45 animate-[spin_4s_linear_infinite]"></div>
+                    <img src="https://i.imgur.com/1d0DeWS.png" alt="Logo" class="w-10 h-10 object-contain relative z-10 drop-shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                  </div>
+                  
+                  <div class="flex flex-col items-center gap-3 w-full">
+                    <h3 class="text-white font-bold tracking-[0.2em] uppercase text-xs md:text-sm text-center">Sincronizando Dados</h3>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full h-1.5 bg-theme-bg rounded-full overflow-hidden border border-white/10 relative">
+                      <div class="absolute top-0 h-full bg-theme-primary rounded-full w-1/3 animate-[slide_1.5s_ease-in-out_infinite]"></div>
+                    </div>
+                    
+                    <div class="flex justify-between w-full text-[9px] md:text-[10px] text-gray-500 font-mono uppercase tracking-wider mt-1">
+                      <span>Conectando...</span>
+                      <span class="text-theme-primary animate-pulse">Seguro</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW: QUIZ -->
+              <div id="view-quiz" class="hidden max-w-4xl mx-auto w-full flex-col h-full pb-20">
+                <div class="flex items-center justify-between mb-4 md:mb-6 shrink-0">
+                  <button onclick="goHome()" class="text-gray-400 hover:text-white flex items-center gap-1 md:gap-2 transition-colors font-bold text-xs md:text-sm uppercase tracking-wider">
+                    <i data-lucide="arrow-left" class="w-4 h-4 md:w-5 md:h-5"></i> Voltar
+                  </button>
+                  <div class="text-theme-primary font-bold tracking-widest uppercase text-xs md:text-sm bg-theme-primary/10 px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-theme-primary/20">
+                    Questão <span id="quiz-current-num">1</span> / <span id="quiz-total-num">10</span>
+                  </div>
+                </div>
+                
+                <h2 id="quiz-document-title" class="text-xl md:text-3xl font-black text-white mb-6 md:mb-8 text-center tracking-tight">Título do Documento</h2>
+                
+                <!-- Card simplificado -->
+                <div class="bg-theme-input border border-white/5 rounded-2xl p-4 sm:p-6 md:p-10 flex flex-col mb-4 md:mb-6">
+                  <h3 id="quiz-question-text" class="text-base sm:text-lg md:text-xl font-bold text-white leading-relaxed mb-6 md:mb-8">
+                    <!-- Question text -->
+                  </h3>
+                  
+                  <div id="quiz-options" class="flex flex-col gap-2 md:gap-3">
+                    <!-- Options -->
+                  </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center mt-2 pb-12 gap-2">
+                  <button id="btn-prev-question" onclick="prevQuestion()" class="px-4 py-2 md:px-6 md:py-3 bg-theme-surface border border-white/10 hover:bg-white/5 text-white rounded-xl font-bold tracking-wider uppercase transition-all flex items-center gap-2 invisible text-xs md:text-sm">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Anterior</span>
+                  </button>
+                  <button id="btn-next-question" onclick="nextQuestion()" class="px-4 py-2 md:px-6 md:py-3 bg-theme-primary hover:bg-theme-primary-hover text-white rounded-xl font-bold tracking-wider uppercase transition-all flex items-center gap-2 invisible text-xs md:text-sm">
+                    Prosseguir
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- VIEW: RESULT -->
+              <div id="view-result" class="hidden max-w-4xl mx-auto w-full flex-col items-center justify-start text-center py-4 md:py-8 pb-24">
+                <div class="w-16 h-16 md:w-24 md:h-24 rounded-full bg-theme-primary/20 flex items-center justify-center text-theme-primary mb-4 md:mb-6">
+                  <i data-lucide="award" class="w-8 h-8 md:w-12 md:h-12"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2">Avaliação Concluída</h2>
+                <p class="text-sm md:text-base text-gray-400 mb-6 md:mb-8">Sua pontuação final foi:</p>
+                
+                <div class="text-5xl md:text-6xl font-black text-theme-primary mb-8 md:mb-12">
+                  <span id="result-score">0</span><span class="text-xl md:text-2xl text-gray-500">/10</span>
+                </div>
+                
+                <!-- Card de detalhes do resultado -->
+                <div id="result-details" class="w-full text-left bg-theme-input border border-white/5 rounded-2xl md:rounded-[32px] p-4 sm:p-6 md:p-10 mb-8 md:mb-12">
+                  <!-- Result details -->
+                </div>
+                
+                <button onclick="goHome()" class="px-6 py-3 md:px-8 md:py-4 bg-theme-primary hover:bg-theme-primary-hover text-white rounded-xl font-bold tracking-wider uppercase transition-all flex items-center gap-2 md:gap-3 shrink-0 text-sm md:text-base">
+                  <i data-lucide="home" class="w-4 h-4 md:w-5 md:h-5"></i>
+                  Voltar ao Início
+                </button>
+              </div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      const testUrls = {
+        1: "https://docs.google.com/document/d/1MjsfSWMGxq-xAPpvGUKKD0evYy0zQTW-arBxJuVkHuY/export?format=txt",
+        2: "https://docs.google.com/document/d/18_rNrKLHI6w5Jfuyn2O_pGfqAMmgZFQLeH-7gyK-7LI/export?format=txt",
+        3: "https://docs.google.com/document/d/1Jq1VJlYYzOEw3JLZS3Dln3myyQIKjmtLg-cm6hlBSJY/export?format=txt",
+        4: "https://docs.google.com/document/d/1e7KgaW1J0EhXsxkK0lmQcUfPvsXwiwtlRE3ZG2aK22E/export?format=txt"
+      };
+
+      // Cache para armazenar as questões pré-carregadas
+      const questionsCache = {
+        1: null,
+        2: null,
+        3: null,
+        4: null
+      };
+
+      const testTitles = {
+        1: "Código de Conduta Militar",
+        2: "Código Penal Militar",
+        3: "Código de Comando do Batalhão",
+        4: "Plano de Controle Emergencial",
+        5: "Teste Geral"
+      };
+
+      let currentQuestions = [];
+      let currentQuestionIndex = 0;
+      let userAnswers = [];
+      let score = 0;
+      let selectedOptionIndex = null;
+
+      // Pré-carrega todas as questões em segundo plano assim que a página abre
+      async function preloadAllQuestions() {
+        const promises = [];
+        for (let i = 1; i <= 4; i++) {
+          promises.push(
+            fetchQuestions(testUrls[i]).then(questions => {
+              questionsCache[i] = questions;
+            }).catch(err => console.error(`Erro ao pré-carregar teste ${i}:`, err))
+          );
+        }
+        await Promise.all(promises);
+        
+        // Pequeno delay para a animação de loading ser apreciada
+        setTimeout(() => {
+          showView('view-home');
+        }, 800);
+      }
+      
+      // Inicia o pré-carregamento imediatamente
+      preloadAllQuestions();
+
+      function showView(viewId) {
+        ['view-home', 'view-loading', 'view-quiz', 'view-result'].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+        
+        const view = document.getElementById(viewId);
+        view.classList.remove('hidden');
+        if (viewId !== 'view-home') view.classList.add('flex');
+      }
+
+      function goHome() {
+        showView('view-home');
+      }
+
+      async function getQuestionsForTest(testId) {
+        if (questionsCache[testId]) {
+          return questionsCache[testId];
+        } else {
+          const q = await fetchQuestions(testUrls[testId]);
+          questionsCache[testId] = q;
+          return q;
+        }
+      }
+
+      async function startTest(testId) {
+        try {
+          document.getElementById('quiz-document-title').innerText = testTitles[testId];
+          
+          if (testId === 5) {
+            const q1 = (await getQuestionsForTest(1)).sort(() => 0.5 - Math.random()).slice(0, 3);
+            const q2 = (await getQuestionsForTest(2)).sort(() => 0.5 - Math.random()).slice(0, 3);
+            const q3 = (await getQuestionsForTest(3)).sort(() => 0.5 - Math.random()).slice(0, 2);
+            const q4 = (await getQuestionsForTest(4)).sort(() => 0.5 - Math.random()).slice(0, 2);
+            
+            currentQuestions = [...q1, ...q2, ...q3, ...q4].sort(() => 0.5 - Math.random());
+          } else {
+            const allQuestions = await getQuestionsForTest(testId);
+            currentQuestions = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 10);
+          }
+          
+          if (currentQuestions.length === 0) {
+            alert("Nenhuma questão encontrada no documento. Verifique o formato do texto.");
+            goHome();
+            return;
+          }
+          
+          currentQuestionIndex = 0;
+          userAnswers = [];
+          score = 0;
+          selectedOptionIndex = null;
+          
+          renderQuestion();
+          showView('view-quiz');
+        } catch (error) {
+          console.error(error);
+          alert("Erro ao carregar a avaliação. Tente novamente.");
+          goHome();
+        }
+      }
+
+      async function fetchQuestions(url) {
+        const proxyUrl = `https://cem.brendonhbrcc.workers.dev/?url=${encodeURIComponent(url)}`;
+        
+        try {
+          const response = await fetch(proxyUrl);
+          if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+          const text = await response.text();
+          
+          // Verifica se o texto retornado parece ser um HTML de erro do proxy
+          if (text.trim().startsWith('<') && !text.includes('1.')) {
+            throw new Error('Proxy retornou HTML em vez de texto');
+          }
+          
+          return parseQuestions(text);
+        } catch (error) {
+          console.error(`Falha ao buscar questões:`, error.message);
+          throw error;
+        }
+      }
+
+      function parseQuestions(text) {
+        // Divide o texto em blocos baseados no número da pergunta (ex: "1. ", "2. ")
+        const regex = /(?:^|\n)\s*(\d+)\.\s+(.*?)(?=(?:\n\s*\d+\.\s+)|$)/gs;
+        const questions = [];
+        let match;
+        
+        while ((match = regex.exec(text)) !== null) {
+            const block = match[2].trim();
+            
+            // Regex para capturar as alternativas (ex: "A) ", "B) ")
+            const optionRegex = /(?:^|\n)\s*([A-Ea-e][\)\.])\s+(.*?)(?=(?:\n\s*[A-Ea-e][\)\.])|$)/gs;
+            let qText = block;
+            const options = [];
+            let optMatch;
+            let firstOptionIndex = -1;
+            
+            while ((optMatch = optionRegex.exec(block)) !== null) {
+                if (firstOptionIndex === -1) firstOptionIndex = optMatch.index;
+                let optText = optMatch[2].trim();
+                let isCorrect = false;
+                
+                // Verifica se termina com (correta)
+                if (optText.toLowerCase().endsWith('(correta)')) {
+                    isCorrect = true;
+                    // Remove o "(correta)" do final do texto
+                    optText = optText.substring(0, optText.length - 9).trim();
+                }
+                options.push({ text: optText, isCorrect });
+            }
+            
+            // O texto da pergunta é tudo antes da primeira opção
+            if (firstOptionIndex !== -1) {
+                qText = block.substring(0, firstOptionIndex).trim();
+            }
+            
+            if (options.length > 0) {
+                questions.push({ question: qText, options });
+            }
+        }
+        return questions;
+      }
+
+      function renderQuestion() {
+        const q = currentQuestions[currentQuestionIndex];
+        document.getElementById('quiz-current-num').innerText = currentQuestionIndex + 1;
+        document.getElementById('quiz-total-num').innerText = currentQuestions.length;
+        document.getElementById('quiz-question-text').innerText = q.question;
+        
+        // Controle do botão "Anterior"
+        const btnPrev = document.getElementById('btn-prev-question');
+        if (currentQuestionIndex > 0) {
+          btnPrev.classList.remove('invisible');
+        } else {
+          btnPrev.classList.add('invisible');
+        }
+        
+        renderOptions();
+      }
+
+      function renderOptions() {
+        const q = currentQuestions[currentQuestionIndex];
+        const optionsContainer = document.getElementById('quiz-options');
+        optionsContainer.innerHTML = '';
+        
+        q.options.forEach((opt, index) => {
+          const btn = document.createElement('button');
+          const isSelected = index === selectedOptionIndex;
+          
+          let btnClass = "w-full text-left p-3 md:p-4 rounded-xl border transition-colors duration-200 group flex items-start md:items-center gap-3 md:gap-4 ";
+          let letterClass = "w-8 h-8 md:w-10 md:h-10 shrink-0 rounded-lg flex items-center justify-center font-bold transition-colors text-sm md:text-base mt-0.5 md:mt-0 ";
+          
+          if (isSelected) {
+            btnClass += "bg-theme-primary/20 border-theme-primary text-white";
+            letterClass += "bg-theme-primary text-white border-theme-primary";
+          } else {
+            btnClass += "bg-theme-surface border-white/5 hover:bg-theme-primary/10 hover:border-theme-primary/30 text-gray-300 hover:text-white";
+            letterClass += "bg-theme-bg border-white/10 text-theme-primary group-hover:bg-theme-primary group-hover:text-white";
+          }
+          
+          btn.className = btnClass;
+          btn.onclick = () => selectOption(index);
+          
+          const letter = String.fromCharCode(65 + index);
+          btn.innerHTML = `
+            <div class="${letterClass}">
+              ${letter}
+            </div>
+            <span class="flex-1 text-sm md:text-base leading-relaxed">${opt.text}</span>
+          `;
+          optionsContainer.appendChild(btn);
+        });
+        
+        const btnNext = document.getElementById('btn-next-question');
+        if (selectedOptionIndex !== null) {
+          btnNext.classList.remove('invisible');
+        } else {
+          btnNext.classList.add('invisible');
+        }
+        
+        lucide.createIcons();
+      }
+
+      function selectOption(index) {
+        selectedOptionIndex = index;
+        renderOptions();
+      }
+
+      function nextQuestion() {
+        if (selectedOptionIndex === null) return;
+        
+        const q = currentQuestions[currentQuestionIndex];
+        const isCorrect = q.options[selectedOptionIndex].isCorrect;
+        
+        userAnswers.push({
+          question: q.question,
+          selectedText: q.options[selectedOptionIndex].text,
+          isCorrect: isCorrect,
+          correctText: q.options.find(o => o.isCorrect)?.text || "Nenhuma opção correta definida"
+        });
+        
+        if (isCorrect) score++;
+        
+        selectedOptionIndex = null;
+        
+        if (currentQuestionIndex < currentQuestions.length - 1) {
+          currentQuestionIndex++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+          currentQuestionIndex--;
+          // Remove a última resposta salva e ajusta a pontuação
+          const lastAnswer = userAnswers.pop();
+          if (lastAnswer && lastAnswer.isCorrect) {
+            score--;
+          }
+          selectedOptionIndex = null;
+          renderQuestion();
+        }
+      }
+
+      function showResult() {
+        document.getElementById('result-score').innerText = score;
+        document.getElementById('quiz-total-num').innerText = currentQuestions.length;
+        
+        const detailsContainer = document.getElementById('result-details');
+        detailsContainer.innerHTML = '';
+        
+        userAnswers.forEach((ans, i) => {
+          const div = document.createElement('div');
+          // Design melhorado para cada item de resultado
+          div.className = "mb-6 md:mb-8 pb-6 md:pb-8 border-b border-white/5 last:border-0 last:pb-0 last:mb-0";
+          
+          const icon = ans.isCorrect 
+            ? `<div class="w-6 h-6 md:w-8 md:h-8 shrink-0 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center mt-1"><i data-lucide="check" class="w-4 h-4 md:w-5 md:h-5"></i></div>`
+            : `<div class="w-6 h-6 md:w-8 md:h-8 shrink-0 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center mt-1"><i data-lucide="x" class="w-4 h-4 md:w-5 md:h-5"></i></div>`;
+            
+          div.innerHTML = `
+            <div class="flex gap-3 md:gap-4 items-start mb-3 md:mb-4">
+              ${icon}
+              <h4 class="text-sm sm:text-base md:text-lg font-bold text-white leading-relaxed pt-1">${i + 1}. ${ans.question}</h4>
+            </div>
+            <div class="pl-9 md:pl-12 space-y-2 md:space-y-3">
+              <div class="p-3 md:p-4 rounded-xl border ${ans.isCorrect ? 'bg-green-500/5 border-green-500/10' : 'bg-red-500/5 border-red-500/10'}">
+                <span class="font-bold uppercase tracking-wider opacity-60 block mb-1.5 text-[9px] md:text-[10px] ${ans.isCorrect ? 'text-green-400' : 'text-red-400'}">Sua resposta:</span> 
+                <p class="text-xs sm:text-sm md:text-base text-gray-300 leading-relaxed">${ans.selectedText}</p>
+              </div>
+              ${!ans.isCorrect ? `
+                <div class="p-3 md:p-4 rounded-xl border bg-theme-surface border-white/5">
+                  <span class="font-bold uppercase tracking-wider opacity-60 block mb-1.5 text-[9px] md:text-[10px] text-gray-400">Resposta Correta:</span> 
+                  <p class="text-xs sm:text-sm md:text-base text-white leading-relaxed">${ans.correctText}</p>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          detailsContainer.appendChild(div);
+        });
+        
+        showView('view-result');
+        lucide.createIcons();
+      }
+    </script>
+  </body>
+</html>
